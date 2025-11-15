@@ -1,0 +1,216 @@
+:root{
+  --bg: #586875;
+  --panel: #f7f7f8;
+  --text: #222;
+  --accent-x: #1982c4;
+  --accent-o: #ff595e;
+  --glass: rgba(255,255,255,0.06);
+}
+
+/* Dark theme variables */
+:root[data-theme="dark"]{
+  --bg: #0f1720;
+  --panel: #0b1220;
+  --text: #eee;
+  --glass: rgba(255,255,255,0.03);
+}
+
+*{box-sizing: border-box;margin:0;padding:0}
+body{
+  font-family: Inter, system-ui, Arial, sans-serif;
+  background: linear-gradient(180deg,var(--bg), #111 120%);
+  color:var(--text);
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:24px;
+}
+
+main{
+  width:100%;
+  max-width:980px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(0,0,0,0.02));
+  border-radius:16px;
+  padding:18px;
+  box-shadow:0 8px 30px rgba(0,0,0,0.4);
+}
+
+.top-bar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+}
+
+.top-bar h1{
+  color:var(--text);
+  font-size:1.6rem;
+}
+
+.controls{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+
+.controls label{
+  font-size:0.9rem;
+  display:flex;
+  gap:6px;
+  align-items:center;
+  color:var(--text);
+}
+
+.controls select, .controls button{
+  padding:8px 10px;
+  border-radius:10px;
+  border:none;
+  cursor:pointer;
+  font-size:0.9rem;
+}
+
+.controls button{
+  background:var(--panel);
+  color:var(--text);
+}
+
+.game-area{
+  display:flex;
+  gap:20px;
+  margin-top:18px;
+  align-items:flex-start;
+}
+
+/* left panel */
+.left-panel{
+  width:230px;
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+  align-items:center;
+}
+
+.scoreboard{
+  background:var(--panel);
+  width:100%;
+  padding:12px;
+  border-radius:12px;
+  display:flex;
+  gap:8px;
+  justify-content:space-between;
+  box-shadow:0 6px 18px rgba(0,0,0,0.2);
+}
+
+.score{
+  text-align:center;
+  flex:1;
+}
+
+.score .label{font-size:0.85rem;color:var(--text)}
+.value{
+  font-size:1.6rem;
+  font-weight:700;
+  margin-top:6px;
+  color:var(--text);
+}
+
+/* status */
+.status{
+  width:100%;
+  text-align:center;
+}
+
+#turn-text{
+  background:var(--glass);
+  padding:10px;
+  border-radius:10px;
+  font-weight:600;
+}
+
+#game-msg{
+  margin-top:8px;
+  font-size:1rem;
+  min-height:26px;
+}
+
+/* board */
+.board-wrap{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.board{
+  width:60vmin;
+  height:60vmin;
+  max-width:520px;
+  max-height:520px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:calc(1.5vmin);
+  align-items:center;
+  justify-items:center;
+  padding:calc(1.5vmin);
+  background:transparent;
+}
+
+.box{
+  width:100%;
+  height:100%;
+  aspect-ratio:1/1;
+  font-size:8vmin;
+  border-radius:14px;
+  border:none;
+  background:var(--panel);
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  user-select:none;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.16);
+}
+
+/* small responsive */
+@media (max-width:700px){
+  .left-panel{display:none}
+  .board{width:86vmin;height:86vmin}
+  .box{font-size:11vmin}
+}
+
+/* disabled look */
+.box:disabled{
+  cursor:default;
+  opacity:0.95;
+}
+
+/* winner highlight - color will be set via inline style or class */
+.box.winner{
+  animation: winner-pop .9s ease forwards;
+  box-shadow: 0 0 1.2rem currentColor, 0 8px 30px rgba(0,0,0,0.35);
+  color: white !important;
+  transform: scale(1.05);
+}
+
+/* winner animation keyframes */
+@keyframes winner-pop{
+  0%{ transform: scale(1); filter:brightness(1); }
+  40%{ transform: scale(1.12); filter:brightness(1.06); }
+  100%{ transform: scale(1.06); filter:brightness(1.03); }
+}
+
+/* replay animation for reset */
+.board.replay .box{
+  transform: translateY(8px);
+  opacity: 0;
+  animation: drop-in 400ms ease forwards;
+}
+
+@keyframes drop-in{
+  to { transform: translateY(0); opacity:1; }
+}
+
+/* small footer */
+.foot{ text-align:center; margin-top:14px; color:var(--text); opacity:0.9; font-size:0.85rem}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tic Tac Toe — Advanced</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main>
+    <header class="top-bar">
+      <h1>Tic Tac Toe</h1>
+
+      <div class="controls">
+        <label class="mode">
+          <input type="checkbox" id="dark-toggle" />
+          Dark Mode
+        </label>
+
+        <label class="ai-toggle">
+          <input type="checkbox" id="enable-ai" />
+          Play vs Computer
+        </label>
+
+        <label class="difficulty">
+          Difficulty:
+          <select id="ai-difficulty">
+            <option value="easy">Easy</option>
+            <option value="hard" selected>Hard (Unbeatable)</option>
+          </select>
+        </label>
+
+        <button id="reset-btn">Reset Board</button>
+        <button id="reset-scores">Reset Scores</button>
+      </div>
+    </header>
+
+    <section class="game-area">
+      <div class="left-panel">
+        <div class="scoreboard">
+          <div class="score">
+            <div class="label">X Wins</div>
+            <div id="score-x" class="value">0</div>
+          </div>
+          <div class="score">
+            <div class="label">O Wins</div>
+            <div id="score-o" class="value">0</div>
+          </div>
+          <div class="score">
+            <div class="label">Draws</div>
+            <div id="score-draw" class="value">0</div>
+          </div>
+        </div>
+
+        <div class="status">
+          <div id="turn-text">O's turn</div>
+          <div id="game-msg" class="msg"></div>
+        </div>
+      </div>
+
+      <div class="board-wrap">
+        <div class="board" id="board">
+          <!-- 9 boxes -->
+          <button class="box" data-index="0"></button>
+          <button class="box" data-index="1"></button>
+          <button class="box" data-index="2"></button>
+          <button class="box" data-index="3"></button>
+          <button class="box" data-index="4"></button>
+          <button class="box" data-index="5"></button>
+          <button class="box" data-index="6"></button>
+          <button class="box" data-index="7"></button>
+          <button class="box" data-index="8"></button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <small>Features: Winner animation • Sound • AI (Minimax) • Dark mode • Scoreboard • Replay animation</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
